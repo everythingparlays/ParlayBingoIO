@@ -1,0 +1,26 @@
+/* Google's booking page is a long white column: a header, the month
+   calendar, then every 15-minute slot of the visible days, ~2,400px tall
+   on desktop and ~3,000px on phones. Growing the frame to that would make
+   its time-slot form open mid-frame, off screen, so instead the frame is
+   sized to the visible screen under the site header: the visitor scrolls
+   the page until the card fills the view, then the slot list scrolls
+   inside it. Never taller than the screen, so there is no double scroll. */
+
+.frame {
+  display: block;
+  width: 100%;
+  border: 0;
+  background-color: #fff;
+  /* 85px header + a little breathing room; calendar + first slots at 720px */
+  height: clamp(560px, calc(100vh - 85px - 3rem), 720px);
+  height: clamp(560px, calc(100svh - 85px - 3rem), 720px);
+}
+
+/* Phones: the page stacks header, calendar and slots in one column, so
+   give it the full screen under the 70px mobile header. */
+@media (max-width: 767px) {
+  .frame {
+    height: clamp(600px, calc(100vh - 70px - 1.5rem), 900px);
+    height: clamp(600px, calc(100svh - 70px - 1.5rem), 900px);
+  }
+}

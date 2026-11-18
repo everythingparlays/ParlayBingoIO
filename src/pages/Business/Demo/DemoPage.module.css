@@ -1,0 +1,146 @@
+.page {
+  padding-top: var(--header-height);
+  background-color: var(--primary);
+}
+
+/* Same header-height correction as Business.module.css: the 70px mobile
+   override loses to the 85px default set on body. */
+@media (max-width: 767px) {
+  .page {
+    padding-top: 70px;
+  }
+}
+
+/* One 1000px column: back link, heading and calendar share a left edge. */
+.inner {
+  max-width: calc(1000px + 3rem);
+  padding-top: clamp(1.75rem, 4vw, 3rem);
+  padding-bottom: var(--biz-section-y);
+}
+
+/* ---- back link ---- */
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+  padding: 0.25rem 0.1rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--biz-ink-2);
+  transition: color 0.2s ease;
+}
+
+.chevron {
+  flex: none;
+  transition: transform 0.2s ease;
+}
+
+@media (hover: hover) {
+  .back:hover {
+    color: var(--biz-ink);
+  }
+
+  .back:hover .chevron {
+    transform: translateX(-2px);
+  }
+}
+
+/* ---- heading ---- */
+
+.heading {
+  margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+
+/* ---- calendar card ----
+   Google's booking page is white Material UI that can't be themed, so it
+   sits in a white card of its own: rounded, edge to edge (no inner padding,
+   so Google's white runs into the card's), lifted off the indigo by the
+   page shadow and a faint light bezel instead of a second border. */
+
+.calendar {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--biz-radius);
+  background-color: #fff;
+  box-shadow:
+    0 0 0 6px rgba(255, 255, 255, 0.06),
+    var(--biz-shadow);
+}
+
+/* Covers the frame (same white) until it loads, so there's no blank flash. */
+.loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  background-color: #fff;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #5f6368;
+}
+
+/* Always shown under the calendar: a blocked frame can't be detected. */
+.help {
+  margin-top: 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--biz-ink-3);
+}
+
+.link {
+  font-weight: 700;
+  color: #f8ac1c;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+  border-radius: 4px;
+}
+
+/* ---- holding (link unset) / failed (calendar didn't load) ---- */
+
+.holding {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: clamp(0.5rem, 2vw, 1.5rem);
+}
+
+.holding-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--biz-ink);
+}
+
+.holding-text {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--biz-ink-2);
+}
+
+.open {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #f8ac1c;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (max-width: 480px) {
+  .calendar {
+    border-radius: var(--biz-radius-sm);
+    box-shadow:
+      0 0 0 4px rgba(255, 255, 255, 0.06),
+      var(--biz-shadow);
+  }
+}

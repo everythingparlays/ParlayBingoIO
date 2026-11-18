@@ -52,6 +52,14 @@ export const trackBusinessCta = (props: BusinessCtaProps) => {
   })
 }
 
+/** "For Business" demo page: the booking calendar loaded (once per page visit). */
+export const trackBusinessDemoCalendarLoaded = () => {
+  analytics.track('business_demo_calendar_loaded', {
+    page: '/business/demo',
+    timestamp: new Date().toISOString(),
+  })
+}
+
 /** "For Business" page: an FAQ item was opened or closed. */
 export const trackBusinessFaq = (question: string, open: boolean) => {
   analytics.track('business_faq_toggled', {

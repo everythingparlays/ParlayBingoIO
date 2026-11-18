@@ -4,22 +4,26 @@
 
 export const BUSINESS_PATH = '/business'
 
-// Calendar booking link — to be provided by OBS. Leave as null until then.
-// Every CTA on the page must use getBookDemoHref() rather than this constant,
-// so the email fallback (and the visible placeholder note) switch off
-// automatically the moment a real URL is set here.
-export const BOOK_DEMO_URL: string | null = null
+// Demo-booking page. Every "Book a demo" CTA links here (getBookDemoHref());
+// the page embeds the OBS booking calendar, or a holding panel while
+// BOOKING_LINK is unset.
+export const DEMO_PATH = '/business/demo'
 
-// Support address already published in the site footer.
-export const CONTACT_FALLBACK_HREF =
-  'mailto:support@everythingparlays.com?subject=OBS%20Stadium%20Game%20demo'
+// OBS's Google Calendar appointment-schedule booking page, in Google's
+// embed form (?gv=true), shown inline on the demo page and opened in a new
+// tab as the fallback. Set to null to show the holding panel instead.
+export const BOOKING_LINK: string | null =
+  'https://calendar.google.com/calendar/appointments/schedules/AcZssZ180wd2bdD72iMoUrzFGw4Ijni7bVlFo31L1Qr4Ydth9cSdidMV4rF-ZUxQDtnekLZ2EGHmGlkH?gv=true'
+
+// Support address: the site-wide constant (also used by the header and footer).
+export { SUPPORT_EMAIL } from 'constants/contact'
 
 export function getBookDemoHref(): string {
-  return BOOK_DEMO_URL ?? CONTACT_FALLBACK_HREF
+  return DEMO_PATH
 }
 
-export function isBookDemoPlaceholder(): boolean {
-  return BOOK_DEMO_URL === null
+export function isBookingConfigured(): boolean {
+  return BOOKING_LINK !== null
 }
 
 export interface HeroHeadline {
