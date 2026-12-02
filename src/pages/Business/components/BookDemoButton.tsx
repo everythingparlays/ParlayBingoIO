@@ -5,7 +5,6 @@ import type { ButtonSize } from 'ui/Button'
 import { trackBusinessCta } from 'services/analytics'
 import styles from './BookDemoButton.module.css'
 import { CTA_LABEL_PRIMARY, getBookDemoHref } from '../businessConfig'
-import { warmBooking } from '../Demo/warmBooking'
 
 export interface BookDemoButtonProps {
   /** Where on the page this CTA lives (e.g. "hero"); written to data-cta-location. */
@@ -52,10 +51,6 @@ export default function BookDemoButton({
         style={GRADIENT_STYLE}
         data-cta="book-demo"
         data-cta-location={location}
-        // get the demo page and its calendar loading before the click
-        onPointerEnter={warmBooking}
-        onFocus={warmBooking}
-        onTouchStart={warmBooking}
         // fire-and-forget: never preventDefault, the link navigates as usual
         onClick={() => trackBusinessCta({ location, label, href })}
       >

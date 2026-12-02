@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react'
+import React, { useCallback, useRef, useState } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { Link } from 'react-router-dom'
 import { trackBusinessDemoCalendarLoaded } from 'services/analytics'
@@ -6,7 +6,6 @@ import SectionHeading from '../components/SectionHeading'
 import Card from '../components/Card'
 import Placeholder from '../components/Placeholder'
 import BookingEmbed from './BookingEmbed'
-import { removeBookingWarmup } from './warmBooking'
 import styles from './DemoPage.module.css'
 // page tokens + utilities, scoped under #business / #business-demo
 import '../components/business-tokens.css'
@@ -19,8 +18,7 @@ import {
 } from '../businessConfig'
 
 // This page is its own lazy route chunk (App.tsx), so the booking iframe
-// and everything below load only on /business/demo. A demo CTA on
-// /business prefetches the chunk and warms Google's page (warmBooking.ts).
+// and everything below load only on /business/demo.
 
 const SITE_URL = 'https://overboardsports.com'
 const CANONICAL = `${SITE_URL}${DEMO_PATH}`
@@ -53,59 +51,6 @@ function ChevronLeft() {
         strokeLinejoin="round"
       />
     </svg>
-  )
-}
-
-/** How long the skeleton takes to fade once the calendar has loaded. */
-const COVER_FADE_MS = 250
-
-const range = (n: number) => Array.from({ length: n }, (_, i) => i)
-
-/**
- * A grey outline of Google's booking page (host and title, then the
- * month picker beside columns of time slots), shown over the frame until
- * the calendar loads so the card reads as "calendar on its way" rather
- * than a blank box. Decorative: the status text is for screen readers.
- */
-function CalendarSkeleton({ done }: { done: boolean }) {
-  return (
-    <div
-      className={[styles['skeleton'], done ? styles['done'] : ''].filter(Boolean).join(' ')}
-      role="status"
-    >
-      <span className="biz-sr-only">{done ? 'Calendar loaded' : 'Loading calendar…'}</span>
-      <div className={styles['sk-head']} aria-hidden="true">
-        <div className={styles['sk-host']}>
-          <span className={styles['sk-avatar']} />
-          <span className={`${styles['sk-bar']} ${styles['sk-name']}`} />
-        </div>
-        <div className={styles['sk-intro']}>
-          <span className={`${styles['sk-bar']} ${styles['sk-title']}`} />
-          <span className={`${styles['sk-bar']} ${styles['sk-line']}`} />
-          <span className={`${styles['sk-bar']} ${styles['sk-line']} ${styles['sk-short']}`} />
-        </div>
-      </div>
-      <div className={styles['sk-panel']} aria-hidden="true">
-        <span className={`${styles['sk-bar']} ${styles['sk-label']}`} />
-        <div className={styles['sk-body']}>
-          <div className={styles['sk-month']}>
-            {range(42).map((i) => (
-              <span key={i} className={styles['sk-day']} />
-            ))}
-          </div>
-          <div className={styles['sk-slots']}>
-            {range(4).map((col) => (
-              <div key={col} className={styles['sk-col']}>
-                <span className={styles['sk-date']} />
-                {range(6).map((i) => (
-                  <span key={i} className={styles['sk-pill']} />
-                ))}
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
   )
 }
 
@@ -148,26 +93,16 @@ function HoldingPanel({ link }: { link: string | null }) {
 
 export default function DemoPage() {
   const [ready, setReady] = useState(false)
-  const [coverGone, setCoverGone] = useState(false)
   const [failed, setFailed] = useState(false)
   const trackedRef = useRef(false)
 
   // The frame can fire load more than once; count the visit once.
   const handleReady = useCallback(() => {
     setReady(true)
-    // the calendar now has what it needs: drop the CTA's warm-up frame
-    removeBookingWarmup()
     if (trackedRef.current) return
     trackedRef.current = true
     trackBusinessDemoCalendarLoaded()
   }, [])
-
-  // Fade the skeleton out, then unmount it.
-  useEffect(() => {
-    if (!ready) return undefined
-    const timer = window.setTimeout(() => setCoverGone(true), COVER_FADE_MS)
-    return () => window.clearTimeout(timer)
-  }, [ready])
 
   const handleFailed = useCallback(() => setFailed(true), [])
 
@@ -221,7 +156,11 @@ export default function DemoPage() {
                 aria-busy={!ready}
               >
                 <BookingEmbed link={bookingLink} onReady={handleReady} onFailed={handleFailed} />
-                {!coverGone && <CalendarSkeleton done={ready} />}
+                {!ready && (
+                  <p className={styles['loading']} role="status">
+                    Loading calendar&hellip;
+                  </p>
+                )}
               </div>
               <p className={styles['help']}>
                 Calendar not loading?{' '}
