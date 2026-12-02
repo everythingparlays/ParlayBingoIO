@@ -21,11 +21,9 @@ import {
 } from './content'
 import styles from './SponsorActivation.module.css'
 
-// PhoneFrame's status-bar inset is 12% of the frame width and the screen
-// 91%: grow the screen's aspect by that strip so the capture fits uncropped.
-const SCREEN_ASPECT = `${BOARD_SCREEN.width} / ${Math.round(
-  BOARD_SCREEN.height + (BOARD_SCREEN.width * 12) / 91
-)}`
+// The screen is exactly the capture's shape: it fills the screen from the
+// top edge, uncropped, so the callout targets map straight onto it.
+const SCREEN_ASPECT = `${BOARD_SCREEN.width} / ${BOARD_SCREEN.height}`
 
 type PointStyle = React.CSSProperties & { '--x': number; '--y': number }
 

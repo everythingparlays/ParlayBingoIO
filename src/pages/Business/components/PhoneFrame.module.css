@@ -98,15 +98,11 @@
   transform: translateZ(0);
 }
 
-/* the screenshot sits below a black status-bar inset, so the island never
-   covers app content */
+/* the screenshot fills the whole screen from the top edge, as on a real
+   device: the island floats over the top of the app content */
 .content {
   position: absolute;
   inset: 0;
-}
-
-.content.safe-top {
-  top: 12em;
 }
 
 .content img,

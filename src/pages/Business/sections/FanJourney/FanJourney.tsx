@@ -18,13 +18,12 @@ import styles from './FanJourney.module.css'
 const SCROLLER_QUERY = '(max-width: 767px)'
 
 /**
- * PhoneFrame's status-bar inset is 12% of the frame width and the screen is
- * 91% of it, so the screen is the 378x734 capture plus that strip: the
- * capture fills it with nothing cropped at the bottom. One ratio for all
- * three phones (the 376px prize capture loses 1px a side) keeps the frames,
- * and the numeral row under them, exactly level.
+ * The screen is exactly the 378x734 capture, so it fills the screen from the
+ * top edge with nothing cropped (the bottom buttons stay in view). One ratio
+ * for all three phones (the 376px prize capture loses ~4px at the bottom)
+ * keeps the frames, and the numeral row under them, exactly level.
  */
-const SCREEN_ASPECT = `378 / ${Math.round(734 + (378 * 12) / 91)}`
+const SCREEN_ASPECT = '378 / 734'
 
 /** True while the steps render as the phone-width scroll row. */
 function useIsScroller(): boolean {

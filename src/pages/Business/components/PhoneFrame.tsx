@@ -13,20 +13,18 @@ export interface PhoneFrameProps {
    * inline `style.width` always wins.
    */
   size?: PhoneFrameSize
-  /** CSS aspect-ratio of the screen area (width / height). */
-  screenAspect?: string
   /**
-   * Reserve a black status-bar strip at the top of the screen so the
-   * dynamic island never covers the screenshot's own UI. Turn off for
-   * screens that already include their own status bar. Default true.
+   * CSS aspect-ratio of the screen area (width / height). Match it to the
+   * screenshot so the capture fills the screen edge to edge, uncropped.
    */
-  topInset?: boolean
+  screenAspect?: string
 }
 
 /**
  * CSS-drawn iPhone 15-style device frame. Every measurement scales with
  * the frame's single width (a `size` preset, a className, or style.width).
- * Children (usually a <picture>/<img>) fill the screen, cropped from the top.
+ * Children (usually a <picture>/<img>) fill the whole screen from its top
+ * edge (object-fit: cover, anchored top), with the dynamic island over them.
  */
 export default function PhoneFrame({
   children,
@@ -34,7 +32,6 @@ export default function PhoneFrame({
   style,
   size,
   screenAspect = '1063 / 2301',
-  topInset = true,
 }: PhoneFrameProps) {
   return (
     <div
@@ -46,13 +43,7 @@ export default function PhoneFrame({
       <div className={styles['device']}>
         <div className={styles['bezel']}>
           <div className={styles['screen']} style={{ aspectRatio: screenAspect }}>
-            <div
-              className={[styles['content'], topInset ? styles['safe-top'] : '']
-                .filter(Boolean)
-                .join(' ')}
-            >
-              {children}
-            </div>
+            <div className={styles['content']}>{children}</div>
             <div className={styles['island']} aria-hidden="true" />
           </div>
         </div>

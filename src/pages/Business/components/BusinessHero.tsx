@@ -15,7 +15,9 @@ import {
 
 const IMG_BASE = '/assets/images/business'
 
-// Dimensions from artifacts/business-page/export/manifest.json
+// Dimensions from artifacts/business-page/export/manifest.json. The board
+// capture sits 110px down the iPhone-ratio canvas, on the app's own black
+// background, so its header clears the island the way the iOS safe area does.
 const BOARD = { width: 1063, height: 2301 }
 const PRIZE = { width: 870, height: 1015 }
 

@@ -27,8 +27,8 @@
 /*
   The stage = a rail for the callout chips + the phone. Every position is
   derived from the phone width --pw and PhoneFrame's geometry: side-rail +
-  bezel = 4.5% of the width per side, screen = 91% wide, status-bar inset
-  = 12%, and the 378x734 capture fills 91% x 176.7% below it.
+  bezel = 4.5% of the width per side, and the 378x734 capture fills the
+  whole screen from its top edge: 91% x 176.7% of the width.
   --x / --y (set inline) are the target's fractions of the capture.
 */
 .stage {
@@ -43,7 +43,7 @@
 .target,
 .callout {
   --sx: calc(var(--pw) * (4.5 + var(--x) * 91) / 100);
-  --sy: calc(var(--pw) * (16.5 + var(--y) * 176.7) / 100);
+  --sy: calc(var(--pw) * (4.5 + var(--y) * 176.7) / 100);
 }
 
 .device {
@@ -53,7 +53,7 @@
 }
 
 .phone {
-  border-radius: 15.5% / 7.84%;
+  border-radius: 15.5% / 8.35%;
   box-shadow:
     0 40px 80px rgba(9, 7, 38, 0.55),
     0 12px 24px rgba(9, 7, 38, 0.35);
