@@ -71,17 +71,221 @@
     var(--biz-shadow);
 }
 
-/* Covers the frame (same white) until it loads, so there's no blank flash. */
-.loading {
+/* ---- loading skeleton ----
+   Covers the frame (same white) until it loads: a grey outline of Google's
+   page in its own proportions (host + title on top, then a bordered panel
+   with the month picker beside four columns of slot pills), so the card
+   already looks like the calendar. Fades out once the frame has loaded. */
+
+.skeleton {
+  --sk-tone: #eceef1;
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
-  margin: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 24px 26px;
+  overflow: hidden;
   background-color: #fff;
-  font-size: 0.95rem;
-  font-weight: 500;
-  color: #5f6368;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.skeleton.done {
+  opacity: 0;
+}
+
+.sk-bar,
+.sk-avatar,
+.sk-day,
+.sk-date,
+.sk-pill {
+  display: block;
+  background-color: var(--sk-tone);
+}
+
+.sk-bar {
+  height: 12px;
+  border-radius: 6px;
+}
+
+.sk-head {
+  display: grid;
+  grid-template-columns: minmax(0, 30%) minmax(0, 1fr);
+  gap: 24px;
+}
+
+.sk-host {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  align-self: start;
+}
+
+.sk-avatar {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+
+.sk-name {
+  width: 60%;
+  height: 16px;
+}
+
+.sk-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 4px;
+}
+
+.sk-title {
+  width: 48%;
+  height: 18px;
+  margin-bottom: 8px;
+}
+
+.sk-line {
+  width: 80%;
+}
+
+.sk-short {
+  width: 55%;
+}
+
+.sk-panel {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding: 24px 28px;
+  border: 1px solid #dadce0;
+  border-radius: 8px;
+}
+
+.sk-label {
+  width: 190px;
+  height: 14px;
+  margin-bottom: 30px;
+}
+
+.sk-body {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 44px;
+}
+
+.sk-month {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 12px 6px;
+  justify-items: center;
+  align-content: start;
+  padding-top: 34px;
+}
+
+.sk-day {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+}
+
+.sk-slots {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.sk-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.sk-date {
+  width: 46px;
+  height: 46px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+}
+
+.sk-pill {
+  width: 100%;
+  max-width: 126px;
+  height: 36px;
+  border-radius: 18px;
+  background-color: transparent;
+  box-shadow: inset 0 0 0 1px #dadce0;
+}
+
+/* a slow sheen across the grey, so the wait reads as progress */
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      100deg,
+      rgba(255, 255, 255, 0) 30%,
+      rgba(255, 255, 255, 0.65) 50%,
+      rgba(255, 255, 255, 0) 70%
+    );
+    transform: translateX(-100%);
+    animation: sk-sheen 1.4s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    transition: none;
+  }
+}
+
+@keyframes sk-sheen {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* Phones: Google stacks host, title, month picker and one slot list. */
+@media (max-width: 767px) {
+  .skeleton {
+    gap: 22px;
+    padding: 20px 16px;
+  }
+
+  .sk-head,
+  .sk-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sk-head {
+    gap: 18px;
+  }
+
+  .sk-panel {
+    padding: 18px 16px;
+  }
+
+  .sk-body {
+    gap: 26px;
+  }
+
+  .sk-month {
+    max-width: 260px;
+    padding-top: 0;
+  }
+
+  .sk-slots {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .sk-col:nth-child(4) {
+    display: none;
+  }
 }
 
 /* Always shown under the calendar: a blocked frame can't be detected. */
